@@ -55,5 +55,46 @@
   "roles": {
     "Admin": "Administrator",
     "Accountant": "Accountant"
+  },
+  "documentTypes": {
+    "Invoice": {
+      "label": "Invoice",
+      "hint": "A bill from a vendor, with its number and total."
+    },
+    "PurchaseOrder": {
+      "label": "Purchase order",
+      "hint": "Your order sent to a vendor."
+    },
+    "PaymentVoucher": {
+      "label": "Payment voucher",
+      "hint": "Your internal record authorizing a payment, with the cheque number."
+    },
+    "BankStatement": {
+      "label": "Bank record",
+      "hint": "One bank transaction (app screenshot or paper advice), not a full statement."
+    }
+  },
+  "upload": {
+    "title": "Upload a document",
+    "description": "Choose the document type first, then add a photo or a file. Extraction starts automatically.",
+    "typeLegend": "Document type",
+    "fileLegend": "File",
+    "takePhoto": "Take photo",
+    "chooseFile": "Choose file",
+    "formats": "PDF, JPG or PNG, up to 10 MB.",
+    "remove": "Remove",
+    "submit": "Upload",
+    "submitting": "Uploading…",
+    "needBoth": "Select a document type and a file to continue.",
+    "problems": {
+      "empty": "This file is empty.",
+      "tooLarge": "This file is larger than 10 MB.",
+      "badType": "Only PDF, JPG and PNG files are accepted."
+    },
+    "serverRejected": "The server could not accept this file. Check that it is a real PDF, JPG or PNG.",
+    "successTitle": "Document uploaded",
+    "successBody": "Extraction is running. The document will be ready for review in the list shortly.",
+    "another": "Upload another",
+    "viewList": "Go to documents"
   }
 }
