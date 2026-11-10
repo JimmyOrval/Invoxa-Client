@@ -1,10 +1,30 @@
-﻿import { createBrowserRouter } from 'react-router'
-import { RequireAuth, RequireGuest } from '@/auth/guards'
-import { HomePlaceholder } from '@/routes/HomePlaceholder'
+﻿import { createBrowserRouter, Navigate } from 'react-router'
+import { RequireAuth, RequireGuest, RequireRole } from '@/auth/guards'
+import { AppShell } from '@/components/AppShell'
+import { NotFoundPage } from '@/routes/NotFoundPage'
+import { PlaceholderPage } from '@/routes/PlaceholderPage'
 import { SignInPage } from '@/routes/SignInPage'
 
 export const router = createBrowserRouter([
     { element: <RequireGuest />, children: [{ path: '/sign-in', element: <SignInPage /> }] },
-    { element: <RequireAuth />, children: [{ path: '/', element: <HomePlaceholder /> }] },
-    { path: '*', element: <div className="p-8">Not found</div> },
+    {
+        element: <RequireAuth />,
+        children: [
+            {
+                element: <AppShell />,
+                children: [
+                    { index: true, element: <Navigate to="/documents" replace /> },
+                    { path: 'documents', element: <PlaceholderPage titleKey="nav.documents" /> },
+                    { path: 'upload', element: <PlaceholderPage titleKey="nav.upload" /> },
+                    { path: 'cases', element: <PlaceholderPage titleKey="nav.cases" /> },
+                    { path: 'reports', element: <PlaceholderPage titleKey="nav.reports" /> },
+                    {
+                        element: <RequireRole role="Admin" />,
+                        children: [{ path: 'admin', element: <PlaceholderPage titleKey="nav.admin" /> }],
+                    },
+                    { path: '*', element: <NotFoundPage /> },
+                ],
+            },
+        ],
+    },
 ])

@@ -19,7 +19,10 @@
   "common": {
     "loading": "Loading…",
     "retry": "Try again",
-    "somethingWrong": "Something went wrong"
+    "somethingWrong": "Something went wrong",
+    "comingSoon": "This screen is coming soon.",
+    "notFound": "Page not found",
+    "backHome": "Back to home"
   },
   "auth": {
     "signOut": "Sign out",
@@ -40,5 +43,17 @@
         "generic": "Could not sign in. Please try again."
       }
     }
+  },
+  "nav": {
+    "label": "Main navigation",
+    "documents": "Documents",
+    "upload": "Upload",
+    "cases": "Cases",
+    "reports": "Reports",
+    "admin": "Admin"
+  },
+  "roles": {
+    "Admin": "Administrator",
+    "Accountant": "Accountant"
   }
 }
