@@ -15,5 +15,30 @@
     "FORBIDDEN": "You do not have permission to do this.",
     "NETWORK_ERROR": "Could not reach the server.",
     "UNKNOWN_ERROR": "An unexpected error occurred."
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "somethingWrong": "Something went wrong"
+  },
+  "auth": {
+    "signOut": "Sign out",
+    "noAccess": {
+      "title": "No access",
+      "description": "You are signed in, but this account has no access to Invoxa, or it has been deactivated. Please contact an administrator."
+    },
+    "signIn": {
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "errors": {
+        "invalidCredentials": "The email or password is incorrect.",
+        "tooManyRequests": "Too many attempts. Please wait a moment and try again.",
+        "network": "Could not reach the network. Check your connection and try again.",
+        "userDisabled": "This account has been disabled.",
+        "generic": "Could not sign in. Please try again."
+      }
+    }
   }
 }
