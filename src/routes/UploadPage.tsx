@@ -12,7 +12,10 @@ import {
     ACCEPT_CAMERA,
     ACCEPT_FILE,
     checkUploadFile,
+    formatFileSize,
+    hasKnownSignature,
 } from '@/features/documents/uploadRules'
+
 
 export function UploadPage() {
     const { t } = useTranslation()
@@ -21,29 +24,43 @@ export function UploadPage() {
     const [type, setType] = useState<DocumentType | null>(null)
     const [file, setFile] = useState<File | null>(null)
     const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+    // Result of the content (magic byte) check, tied to the file it was computed for.
+    const [signature, setSignature] = useState<{ file: File; ok: boolean } | null>(null)
 
     const cameraInput = useRef<HTMLInputElement>(null)
     const fileInput = useRef<HTMLInputElement>(null)
 
-    // Object URL for the thumbnail; revoked when the file changes or the page unmounts.
+    // The object URL is created when a file is picked (selectFile below); this only
+    // revokes it when it is replaced or the page unmounts.
     useEffect(() => {
-        if (!file || !file.type.startsWith('image/')) {
-            setPreviewUrl(null)
-            return
+        return () => {
+            if (previewUrl) URL.revokeObjectURL(previewUrl)
         }
-        const url = URL.createObjectURL(file)
-        setPreviewUrl(url)
-        return () => URL.revokeObjectURL(url)
-    }, [file])
+    }, [previewUrl])
+
+    function selectFile(next: File | null) {
+        setFile(next)
+        setSignature(null)
+        setPreviewUrl(next ? URL.createObjectURL(next) : null)
+        if (next && checkUploadFile(next) === null) {
+            hasKnownSignature(next)
+                .then((ok) => setSignature({ file: next, ok }))
+                // If the file cannot be read here, let the server decide.
+                .catch(() => setSignature({ file: next, ok: true }))
+        }
+    }
 
     const problem = file ? checkUploadFile(file) : null
-    const canSubmit = type !== null && file !== null && problem === null && !upload.isPending
+    const contentChecked = signature !== null && signature.file === file
+    const badContent = contentChecked && !signature.ok
+    const canSubmit =
+        type !== null && file !== null && problem === null && contentChecked && signature.ok && !upload.isPending
 
     function handlePicked(event: React.ChangeEvent<HTMLInputElement>) {
         const picked = event.target.files?.[0] ?? null
         event.target.value = '' // so picking the same file again still fires onChange
         if (!picked) return
-        setFile(picked)
+        selectFile(picked)
         upload.reset()
     }
 
@@ -55,7 +72,7 @@ export function UploadPage() {
 
     function startOver() {
         setType(null)
-        setFile(null)
+        selectFile(null)
         upload.reset()
     }
 
@@ -86,6 +103,15 @@ export function UploadPage() {
         error instanceof ApiError && error.code === ErrorCodes.VALIDATION_ERROR
             ? 'upload.serverRejected'
             : errorMessageKey(error)
+
+    const missingKey =
+        type === null && file === null
+            ? 'upload.needBoth'
+            : type === null
+                ? 'upload.needType'
+                : file === null
+                    ? 'upload.needFile'
+                    : null
 
     return (
         <form onSubmit={handleSubmit} className="mx-auto max-w-2xl space-y-6">
@@ -129,7 +155,7 @@ export function UploadPage() {
 
                 {file && (
                     <div className="flex items-center gap-4 rounded-lg border p-3">
-                        {previewUrl ? (
+                        {previewUrl && file.type.startsWith('image/') ? (
                             <img
                                 src={previewUrl}
                                 alt=""
@@ -143,18 +169,35 @@ export function UploadPage() {
                                 {file.name}
                             </p>
                             <p className="text-muted-foreground text-sm">
-                                <span className="num">{(file.size / (1024 * 1024)).toFixed(1)}</span> MB
+                                <span className="num">{formatFileSize(file.size)}</span>
                             </p>
                         </div>
-                        <Button type="button" variant="ghost" onClick={() => setFile(null)}>
-                            {t('upload.remove')}
-                        </Button>
+                        <div className="flex shrink-0 items-center">
+                            {previewUrl && (
+                                <a
+                                    href={previewUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className={buttonVariants({ variant: 'ghost' })}
+                                >
+                                    {t('upload.preview')}
+                                </a>
+                            )}
+                            <Button type="button" variant="ghost" onClick={() => selectFile(null)}>
+                                {t('upload.remove')}
+                            </Button>
+                        </div>
                     </div>
                 )}
 
                 {problem && (
                     <p role="alert" className="text-destructive text-sm">
                         {t(`upload.problems.${problem}`)}
+                    </p>
+                )}
+                {badContent && (
+                    <p role="alert" className="text-destructive text-sm">
+                        {t('upload.problems.badContent')}
                     </p>
                 )}
             </fieldset>
@@ -170,8 +213,8 @@ export function UploadPage() {
                     <Upload aria-hidden />
                     {upload.isPending ? t('upload.submitting') : t('upload.submit')}
                 </Button>
-                {(type === null || file === null) && (
-                    <span className="text-muted-foreground text-sm">{t('upload.needBoth')}</span>
+                {missingKey && !upload.isPending && (
+                    <span className="text-muted-foreground text-sm">{t(missingKey)}</span>
                 )}
             </div>
         </form>

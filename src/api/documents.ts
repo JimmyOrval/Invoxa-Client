@@ -1,4 +1,5 @@
 ﻿import { apiRequest } from './client'
+import type { PagedResult } from './paging'
 
 export type DocumentType = 'Invoice' | 'PurchaseOrder' | 'PaymentVoucher' | 'BankStatement'
 export type DocumentStatus = 'Pending' | 'Verified' | 'Closed' | 'Rejected'
@@ -39,4 +40,25 @@ export function uploadDocument(file: File, type: DocumentType): Promise<UploadRe
     formData.append('file', file)
     formData.append('type', type)
     return apiRequest<UploadResponse>('/api/documents', { method: 'POST', formData })
+}
+
+export const documentStatuses: DocumentStatus[] = ['Pending', 'Verified', 'Closed', 'Rejected']
+
+export interface DocumentListQuery {
+    status?: DocumentStatus
+    type?: DocumentType
+    page: number
+    pageSize: number
+}
+
+// GET /api/documents?status=&type=&page=&pageSize= (newest first; undefined filters are omitted).
+export function listDocuments(query: DocumentListQuery): Promise<PagedResult<DocumentListItem>> {
+    return apiRequest<PagedResult<DocumentListItem>>('/api/documents', {
+        query: {
+            status: query.status,
+            type: query.type,
+            page: query.page,
+            pageSize: query.pageSize,
+        },
+    })
 }

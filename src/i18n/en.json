@@ -86,15 +86,61 @@
     "submit": "Upload",
     "submitting": "Uploading…",
     "needBoth": "Select a document type and a file to continue.",
+    "needType": "Select a document type to continue.",
+    "needFile": "Add a photo or a file to continue.",
+    "preview": "Preview",
     "problems": {
       "empty": "This file is empty.",
       "tooLarge": "This file is larger than 10 MB.",
-      "badType": "Only PDF, JPG and PNG files are accepted."
+      "badType": "Only PDF, JPG and PNG files are accepted.",
+      "badContent": "This file is not a real PDF, JPG or PNG, even though its name says it is."
     },
     "serverRejected": "The server could not accept this file. Check that it is a real PDF, JPG or PNG.",
     "successTitle": "Document uploaded",
     "successBody": "Extraction is running. The document will be ready for review in the list shortly.",
     "another": "Upload another",
     "viewList": "Go to documents"
+  },
+  "status": {
+    "Pending": "Pending",
+    "Verified": "Verified",
+    "Closed": "Closed",
+    "Rejected": "Rejected"
+  },
+  "documents": {
+    "title": "Documents",
+    "upload": "Upload a document",
+    "filters": {
+      "status": "Status",
+      "type": "Type",
+      "allStatuses": "All statuses",
+      "allTypes": "All types",
+      "clear": "Clear filters"
+    },
+    "columns": {
+      "type": "Type",
+      "vendor": "Vendor",
+      "number": "Number",
+      "date": "Date",
+      "total": "Total",
+      "status": "Status",
+      "uploaded": "Uploaded"
+    },
+    "extraction": {
+      "running": "Extracting…",
+      "failed": "Extraction failed"
+    },
+    "currencyOther": "Other",
+    "empty": {
+      "title": "No documents yet",
+      "body": "Upload an invoice, purchase order, payment voucher or bank record to get started.",
+      "noMatch": "No documents match these filters.",
+      "pageEmpty": "There are no documents on this page."
+    },
+    "firstPage": "Go to the first page",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{pages}}",
+    "total": "{{total}} documents"
   }
 }

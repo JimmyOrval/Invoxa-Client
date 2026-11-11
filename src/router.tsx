@@ -5,6 +5,7 @@ import { NotFoundPage } from '@/routes/NotFoundPage'
 import { PlaceholderPage } from '@/routes/PlaceholderPage'
 import { SignInPage } from '@/routes/SignInPage'
 import { UploadPage } from '@/routes/UploadPage'
+import { DocumentsPage } from '@/routes/DocumentsPage'
 
 export const router = createBrowserRouter([
     { element: <RequireGuest />, children: [{ path: '/sign-in', element: <SignInPage /> }] },
@@ -15,7 +16,7 @@ export const router = createBrowserRouter([
                 element: <AppShell />,
                 children: [
                     { index: true, element: <Navigate to="/documents" replace /> },
-                    { path: 'documents', element: <PlaceholderPage titleKey="nav.documents" /> },
+                    { path: 'documents', element: <DocumentsPage /> },
                     { path: 'upload', element: <UploadPage /> },
                     { path: 'cases', element: <PlaceholderPage titleKey="nav.cases" /> },
                     { path: 'reports', element: <PlaceholderPage titleKey="nav.reports" /> },
