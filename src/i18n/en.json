@@ -141,6 +141,124 @@
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {{page}} of {{pages}}",
-    "total": "{{total}} documents"
+    "total": "{{total}} documents",
+    "detail": {
+      "back": "Back to documents",
+      "notFound": "This document was not found.",
+      "scan": {
+        "title": "Scan",
+        "zoomLabel": "Zoom",
+        "fit": "Fit",
+        "x2": "2×",
+        "x3": "3×",
+        "openNew": "Open in new tab",
+        "loading": "Loading scan…",
+        "failed": "The scan could not be loaded.",
+        "alt": "Scan of the document",
+        "pdfTitle": "PDF scan of the document"
+      },
+      "extraction": {
+        "runningTitle": "Extracting…",
+        "runningBody": "The document is being read. This page updates by itself.",
+        "failedTitle": "Extraction failed",
+        "failedBody": "The document could not be read automatically.",
+        "technical": "Technical detail",
+        "retry": "Retry extraction",
+        "retrying": "Retrying…",
+        "adminOnly": "Only an administrator can retry extraction."
+      },
+      "rejected": {
+        "title": "Rejected",
+        "reason": "Reason"
+      },
+      "fields": {
+        "title": "Extracted values",
+        "readOnly": "This document can no longer be edited.",
+        "edit": "Edit",
+        "save": "Save",
+        "saving": "Saving…",
+        "cancel": "Cancel",
+        "labels": {
+          "Vendor": "Vendor",
+          "VendorTaxId": "Vendor tax ID",
+          "DocumentNumber": "Document number",
+          "IssueDate": "Date",
+          "TotalAmount": "Total",
+          "Currency": "Currency",
+          "UpstreamReferenceNumber": "Reference",
+          "CheckNumber": "Cheque number"
+        },
+        "upstream": {
+          "Invoice": "Purchase order number",
+          "PaymentVoucher": "Invoice number",
+          "BankStatement": "Cheque number"
+        },
+        "handwritten": "Handwritten",
+        "corrected": "Corrected",
+        "aiRead": "AI read",
+        "notFound": "Not found on the document",
+        "confidence": "Confidence",
+        "problems": {
+          "amount": "Enter a plain number with up to 2 decimals, such as 1250.50.",
+          "date": "Enter a valid date."
+        },
+        "confirm": {
+          "title": "Confirm a large change",
+          "description": "You are about to change “{{field}}” by a large amount. Check the scan before confirming.",
+          "old": "Current value",
+          "new": "New value",
+          "cancel": "Cancel",
+          "confirm": "Confirm change"
+        }
+      },
+      "flags": {
+        "blocking": "Must fix",
+        "advisory": "Check",
+        "generalTitle": "Checks for the whole document",
+        "messages": {
+          "RequiredFieldMissing": "Required, and missing. Verify stays disabled until it is filled in.",
+          "ImplausibleDate": "This date looks implausible: in the future or more than 5 years ago.",
+          "NonPositiveTotal": "The total is zero or negative.",
+          "CurrencyOther": "Currency is “Other”. Amounts in it are never compared or summed.",
+          "LineItemsExceedTotal": "The line items add up to more than the total.",
+          "HandwrittenField": "Handwritten. Check it against the scan.",
+          "ImageQualityDegraded": "The image quality is degraded. Check every value against the scan.",
+          "ImageQualityPoor": "The image quality is poor. Check every value against the scan.",
+          "LowConfidence": "The AI was not sure about this value.",
+          "PossibleDuplicate": "A similar document from the same vendor already exists (same number, or same total, date and currency)."
+        }
+      },
+      "conflict": {
+        "title": "This document changed",
+        "body": "Someone else changed it while you were working. Reload to see the latest version before continuing. Anything you had not saved was discarded.",
+        "reload": "Reload",
+        "reloading": "Reloading…"
+      },
+      "actions": {
+        "title": "Decision",
+        "hint": "Editing the values above does not approve the document. Verifying is a separate decision.",
+        "verify": "Verify…",
+        "reject": "Reject…",
+        "hintEditing": "Save or cancel the open edit first.",
+        "hintRequired": "Fill in the required fields marked “Must fix” first."
+      },
+      "verify": {
+        "title": "Verify this document?",
+        "description": "You are confirming that the values below match the scan. Verified values are used for reconciliation.",
+        "openChecks": "Checks still showing ({{n}})",
+        "cancel": "Go back",
+        "confirm": "Verify document",
+        "confirming": "Verifying…"
+      },
+      "reject": {
+        "title": "Reject this document?",
+        "description": "A rejected document is voided: it is never reconciled and cannot be edited. Give a reason; it is kept with your name.",
+        "reasonLabel": "Reason",
+        "counter": "{{n}} / 500",
+        "cancel": "Go back",
+        "confirm": "Reject document",
+        "confirming": "Rejecting…"
+      }
+    }
   }
 }
