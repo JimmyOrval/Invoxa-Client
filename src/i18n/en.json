@@ -97,9 +97,10 @@
     },
     "serverRejected": "The server could not accept this file. Check that it is a real PDF, JPG or PNG.",
     "successTitle": "Document uploaded",
-    "successBody": "Extraction is running. The document will be ready for review in the list shortly.",
+    "successBody": "Extraction is running. You can open the document now; it updates by itself when it is ready for review.",
     "another": "Upload another",
-    "viewList": "Go to documents"
+    "viewList": "Go to documents",
+    "openDocument": "Open the document"
   },
   "status": {
     "Pending": "Pending",
@@ -258,6 +259,33 @@
         "cancel": "Go back",
         "confirm": "Reject document",
         "confirming": "Rejecting…"
+      },
+      "lineItems": {
+        "title": "Line items",
+        "description": "Read from the document. Line items cannot be corrected here.",
+        "columns": {
+          "description": "Description",
+          "quantity": "Qty",
+          "unitPrice": "Unit price"
+        }
+      },
+      "audit": {
+        "title": "History",
+        "empty": "No actions have been recorded for this document yet.",
+        "by": "by",
+        "reason": "Reason",
+        "actions": {
+          "FieldCorrected": "Field corrected",
+          "DocumentVerified": "Verified",
+          "DocumentRejected": "Rejected",
+          "DocumentReopened": "Reopened",
+          "DocumentsLinked": "Linked to an upstream document",
+          "DocumentsUnlinked": "Link removed"
+        }
+      },
+      "extraFields": {
+        "title": "Other details",
+        "description": "Other details read from the document. Display only: they are never used for matching and cannot be edited here."
       }
     }
   }

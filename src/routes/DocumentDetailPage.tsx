@@ -8,6 +8,7 @@ import { ScanViewer } from '@/features/documents/ScanViewer'
 import { StatusBadge } from '@/features/documents/StatusBadge'
 import { useDocument } from '@/features/documents/useDocument'
 import { DocumentReview } from '@/features/documents/DocumentReview'
+import { AuditPanel } from '@/features/documents/AuditPanel'
 
 function BackLink() {
     const { t } = useTranslation()
@@ -71,6 +72,7 @@ export function DocumentDetailPage() {
                 <section className="min-w-0 space-y-4">
                     <DocumentStatePanel doc={d} />
                     {d.extractionStatus === 'Completed' && <DocumentReview doc={d} />}
+                    <AuditPanel doc={d} />
                 </section>
             </div>
         </div>

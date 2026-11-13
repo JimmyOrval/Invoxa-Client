@@ -87,7 +87,15 @@ export function UploadPage() {
                             <p className="text-muted-foreground">{t('upload.successBody')}</p>
                         </div>
                         <div className="flex flex-wrap gap-3">
-                            <Button onClick={startOver}>{t('upload.another')}</Button>
+                            <Link
+                                to={`/documents/${upload.data.documentId}`}
+                                className={buttonVariants()}
+                            >
+                                {t('upload.openDocument')}
+                            </Link>
+                            <Button variant="outline" onClick={startOver}>
+                                {t('upload.another')}
+                            </Button>
                             <Link to="/documents" className={buttonVariants({ variant: 'outline' })}>
                                 {t('upload.viewList')}
                             </Link>

@@ -8,6 +8,8 @@ import { DocumentFields } from '@/features/documents/DocumentFields'
 import { FlagList } from '@/features/documents/FlagList'
 import { fieldsFor } from '@/features/documents/fieldRules'
 import { documentDetailKey } from '@/features/documents/useDocument'
+import { LineItemsTable } from '@/features/documents/LineItemsTable'
+import { ExtraFieldsList } from '@/features/documents/ExtraFieldsList'
 
 function ConflictBanner({ reloading, onReload }: { reloading: boolean; onReload: () => void }) {
     const { t } = useTranslation()
@@ -76,6 +78,9 @@ export function DocumentReview({ doc }: { doc: DocumentDetail }) {
                 onEditingChange={setEditing}
                 onConflict={() => setConflict(true)}
             />
+
+            <ExtraFieldsList doc={doc} />
+            <LineItemsTable doc={doc} />
 
             <DocumentActions
                 doc={doc}

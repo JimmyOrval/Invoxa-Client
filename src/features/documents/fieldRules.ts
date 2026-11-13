@@ -98,3 +98,8 @@ export function parseFieldInput(field: CorrectableField, raw: string): ParsedFie
     }
     return { ok: true, value: text }
 }
+
+// True for a name the audit trail may carry that has a row and a label in the UI.
+export function isCorrectableField(name: string | null): name is CorrectableField {
+    return name !== null && (Object.keys(specs) as string[]).includes(name)
+}

@@ -131,7 +131,14 @@ export function DocumentsPage() {
                         <tbody>
                         {data.items.map((doc) => (
                             <tr key={doc.id} className="border-t">
-                                <td className="px-4 py-3">{t(`documentTypes.${doc.type}.label`)}</td>
+                                <td className="px-4 py-3">
+                                    <Link
+                                        to={`/documents/${doc.id}`}
+                                        className="font-medium underline-offset-4 hover:underline"
+                                    >
+                                        {t(`documentTypes.${doc.type}.label`)}
+                                    </Link>
+                                </td>
                                 <td className="px-4 py-3"><Vendor doc={doc} /></td>
                                 <td className="px-4 py-3"><Plain value={doc.documentNumber} /></td>
                                 <td className="px-4 py-3"><Plain value={doc.issueDate} /></td>
@@ -154,9 +161,18 @@ export function DocumentsPage() {
                 {/* Phone: cards */}
                 <ul className="space-y-3 md:hidden">
                     {data.items.map((doc) => (
-                        <li key={doc.id} className="space-y-2 rounded-lg border p-4">
+                        <li
+                            key={doc.id}
+                            className="hover:bg-muted/30 relative space-y-2 rounded-lg border p-4"
+                        >
                             <div className="flex items-start justify-between gap-3">
-                                <span className="font-medium">{t(`documentTypes.${doc.type}.label`)}</span>
+                                {/* Stretched link: the whole card opens the document. */}
+                                <Link
+                                    to={`/documents/${doc.id}`}
+                                    className="font-medium after:absolute after:inset-0"
+                                >
+                                    {t(`documentTypes.${doc.type}.label`)}
+                                </Link>
                                 <StatusBadge status={doc.status} />
                             </div>
                             <p><Vendor doc={doc} /></p>
