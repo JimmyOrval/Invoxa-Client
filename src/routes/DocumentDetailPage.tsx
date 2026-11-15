@@ -9,6 +9,7 @@ import { StatusBadge } from '@/features/documents/StatusBadge'
 import { useDocument } from '@/features/documents/useDocument'
 import { DocumentReview } from '@/features/documents/DocumentReview'
 import { AuditPanel } from '@/features/documents/AuditPanel'
+import { DocumentCaseCard } from '@/features/cases/DocumentCaseCard'
 
 function BackLink() {
     const { t } = useTranslation()
@@ -72,6 +73,9 @@ export function DocumentDetailPage() {
                 <section className="min-w-0 space-y-4">
                     <DocumentStatePanel doc={d} />
                     {d.extractionStatus === 'Completed' && <DocumentReview doc={d} />}
+                    {(d.status === 'Verified' || d.status === 'Closed') && (
+                        <DocumentCaseCard documentId={d.id} />
+                    )}
                     <AuditPanel doc={d} />
                 </section>
             </div>

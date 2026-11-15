@@ -286,6 +286,194 @@
       "extraFields": {
         "title": "Other details",
         "description": "Other details read from the document. Display only: they are never used for matching and cannot be edited here."
+      },
+      "case": {
+        "title": "Reconciliation case",
+        "loading": "Loading the case…",
+        "matching": "This document is being matched. Its case appears a few seconds after verification.",
+        "openIssues": "Open discrepancies involving this document:",
+        "noIssues": "No open discrepancies involve this document.",
+        "open": "View case"
+      }
+    }
+  },
+  "cases": {
+    "title": "Cases",
+    "description": "Each case follows one purchase from order to bank record. A case updates a few seconds after a document is verified.",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…",
+    "noVendor": "Vendor not recorded",
+    "total": "{{total}} cases",
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "clear": "Clear filter"
+    },
+    "status": {
+      "InProgress": "In progress",
+      "FullyReconciled": "Fully reconciled",
+      "HasDiscrepancy": "Has discrepancy"
+    },
+    "columns": {
+      "vendor": "Vendor",
+      "chain": "Documents",
+      "status": "Status",
+      "discrepancies": "Open discrepancies",
+      "created": "Created"
+    },
+    "chain": {
+      "label": "Documents in this case",
+      "present": "present",
+      "missing": "not uploaded yet"
+    },
+    "empty": {
+      "title": "No cases yet",
+      "body": "Cases appear once documents are verified and matched.",
+      "noMatch": "No cases match this filter.",
+      "pageEmpty": "There are no cases on this page."
+    },
+    "detail": {
+      "title": "Case",
+      "back": "Back to cases",
+      "notFound": "This case no longer exists. It may have been merged with another case.",
+      "chainTitle": "Documents in this case",
+      "notUploaded": "Not uploaded yet",
+      "notLinked": "Not linked",
+      "openDocument": "Open the document",
+      "discrepanciesTitle": "Discrepancies",
+      "noDiscrepancies": "No discrepancies in this case."
+    },
+    "basis": {
+      "Reference": "Matched by the stated reference number",
+      "Fallback": "Matched by vendor, amount and date (no reference stated)",
+      "Manual": "Linked manually"
+    },
+    "linkTypes": {
+      "PurchaseOrderToInvoice": "Purchase order to invoice",
+      "InvoiceToPaymentVoucher": "Invoice to payment voucher",
+      "PaymentVoucherToBankStatement": "Payment voucher to bank record"
+    },
+    "discrepancy": {
+      "link": "Link",
+      "reference": "Cited reference",
+      "involved": "Documents involved",
+      "anotherDocument": "Another document",
+      "decidedBy": "Decided by",
+      "note": "Note",
+      "status": {
+        "Open": "Open",
+        "Resolved": "Resolved",
+        "Dismissed": "Dismissed"
+      },
+      "types": {
+        "AmountMismatch": {
+          "title": "Amount mismatch",
+          "description": "The linked documents show different amounts or currencies, or their amounts cannot be compared."
+        },
+        "MissingLink": {
+          "title": "Missing link",
+          "description": "No earlier document in the chain was found for this one."
+        },
+        "DuplicateReference": {
+          "title": "Duplicate reference",
+          "description": "More than one document claims the same reference, so the chain cannot be linked automatically."
+        },
+        "DateAnomaly": {
+          "title": "Date anomaly",
+          "description": "A document is dated before the document it is linked to."
+        }
+      }
+    },
+    "updating": "Updating…",
+    "decision": {
+      "counter": "{{n}} / 500",
+      "cancel": "Go back",
+      "resolve": {
+        "button": "Resolve…",
+        "title": "Resolve this discrepancy?",
+        "description": "Use this when the difference is explained, for example a partial payment, a bank fee or an exchange-rate difference. The decision is final and is kept with your name and the note.",
+        "warning": "The documents still show the values above. Resolve only if you can explain the difference. If a value is wrong, correct the document instead: an administrator can reopen it.",
+        "noteLabel": "What explains the difference?",
+        "confirm": "Resolve",
+        "confirming": "Resolving…"
+      },
+      "dismiss": {
+        "button": "Dismiss…",
+        "title": "Dismiss this discrepancy?",
+        "description": "Use this when you accept the difference as it is, without an explanation. The decision is final and is kept with your name and the note.",
+        "accept": "I accept this difference as it is.",
+        "noteLabel": "Why is this acceptable?",
+        "confirm": "Dismiss",
+        "confirming": "Dismissing…"
+      }
+    },
+    "notice": {
+      "reload": "Reload",
+      "reloading": "Reloading…",
+      "conflict": {
+        "title": "This case changed",
+        "body": "Someone else changed it while you were working. Your decision was not saved. Reload to see the latest version."
+      },
+      "stale": {
+        "title": "Already decided",
+        "body": "This discrepancy was already decided or is no longer open. Your decision was not saved. Reload to see the latest version."
+      }
+    },
+    "explain": {
+      "button": "Explain this",
+      "explaining": "Explaining…",
+      "regenerate": "Regenerate ({{language}})",
+      "replaces": "This replaces the stored text.",
+      "label": "AI-generated wording",
+      "hint": "Worded by AI from the values above. It says what differs, not why. Check it against the values.",
+      "generatedAt": "Generated {{date}}.",
+      "languages": {
+        "English": "English",
+        "Arabic": "Arabic"
+      }
+    },
+    "linkActions": {
+      "find": "Find a link…",
+      "unlink": "Unlink…",
+      "closedFinal": "Closed documents are final. Their links cannot be changed.",
+      "picker": {
+        "title": "Find a link",
+        "description": "Link this document to one of the documents below, or exclude one that should not be linked to it. Decisions are kept with your name.",
+        "upstreamTitle": "Earlier documents this one could be linked to",
+        "downstreamTitle": "Later documents that could be linked to this one",
+        "loading": "Looking for candidates…",
+        "none": "No candidates were found for this document.",
+        "close": "Close",
+        "link": "Link these",
+        "linking": "Linking…",
+        "notThis": "Not this one",
+        "excluding": "Saving…",
+        "excludedTitle": "Excluded documents",
+        "excludedHint": "You excluded these documents earlier, so they are not offered above. Undo an exclusion to let the system decide about the pair again. It is not linked by this action.",
+        "excludedAt": "Excluded",
+        "undo": "Undo exclusion",
+        "undoing": "Undoing…",
+        "needVerified": "Verify this document again first.",
+        "undone": "The exclusion was removed. If these documents match, they will be linked automatically in a few seconds."
+      },
+      "flags": {
+        "sameVendor": "Same vendor",
+        "differentVendor": "Different vendor",
+        "sameAmount": "Same amount",
+        "differentAmount": "Different amount",
+        "amountNotCompared": "Amount not compared",
+        "sameDay": "Dated the same day as the earlier document",
+        "after": "Dated {{n}} day(s) after the earlier document",
+        "before": "Dated {{n}} day(s) before the earlier document",
+        "linkedElsewhere": "Linking will take it from its current partner"
+      },
+      "unlinkDialog": {
+        "title": "Unlink these documents?",
+        "description": "These two documents will not be linked automatically. The decision is kept with your name.",
+        "note": "Another document citing the same number may be linked in its place.",
+        "cancel": "Go back",
+        "confirm": "Unlink",
+        "confirming": "Unlinking…"
       }
     }
   }

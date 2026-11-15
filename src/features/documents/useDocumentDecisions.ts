@@ -1,6 +1,7 @@
 ﻿import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { rejectDocument, verifyDocument } from '@/api/documents'
 import { ApiError } from '@/api/errors'
+import { refreshReconciliationViews } from '@/features/cases/reconciliationRefresh'
 
 // A 409 BUSINESS_RULE usually means the page is stale (another tab already decided
 // the document), so refresh it. 'documents' also reaches the list.
@@ -18,8 +19,10 @@ export function useVerifyDocument(documentId: string) {
     const refreshOnStale = useRefreshOnStale()
     return useMutation({
         mutationFn: () => verifyDocument(documentId),
-        // Returned, so the mutation stays pending until the new status is on screen.
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: ['documents'] }),
+        // Verify enqueues reconciliation in the background, so the document's case appears a few seconds
+        // later. This refreshes 'documents' and 'cases' now and again shortly after; the returned promise
+        // keeps the mutation pending until the new status is on screen.
+        onSuccess: () => refreshReconciliationViews(queryClient),
         onError: refreshOnStale,
     })
 }
@@ -29,6 +32,7 @@ export function useRejectDocument(documentId: string) {
     const refreshOnStale = useRefreshOnStale()
     return useMutation({
         mutationFn: (reason: string) => rejectDocument(documentId, reason),
+        // Only a Pending document can be rejected, and Pending documents are in no case.
         onSuccess: () => queryClient.invalidateQueries({ queryKey: ['documents'] }),
         onError: refreshOnStale,
     })
