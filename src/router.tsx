@@ -9,6 +9,7 @@ import { DocumentsPage } from '@/routes/DocumentsPage'
 import { DocumentDetailPage } from '@/routes/DocumentDetailPage'
 import { CasesPage } from '@/routes/CasesPage'
 import { CaseDetailPage } from '@/routes/CaseDetailPage'
+import { ReportsPage } from '@/routes/ReportsPage'
 
 export const router = createBrowserRouter([
     { element: <RequireGuest />, children: [{ path: '/sign-in', element: <SignInPage /> }] },
@@ -24,7 +25,7 @@ export const router = createBrowserRouter([
                     { path: 'upload', element: <UploadPage /> },
                     { path: 'cases', element: <CasesPage /> },
                     { path: 'cases/:id', element: <CaseDetailPage /> },
-                    { path: 'reports', element: <PlaceholderPage titleKey="nav.reports" /> },
+                    { path: 'reports', element: <ReportsPage /> },
                     {
                         element: <RequireRole role="Admin" />,
                         children: [{ path: 'admin', element: <PlaceholderPage titleKey="nav.admin" /> }],

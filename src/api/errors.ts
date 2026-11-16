@@ -67,6 +67,19 @@ export async function toApiError(response: Response): Promise<ApiError> {
         )
     }
 
+    // ASP.NET's own model-binding failure (e.g. an unparseable date) is a ProblemDetails:
+    // status 400, no errorCode, an `errors` object. Treat it as our VALIDATION_ERROR.
+    if (response.status === 400 && body !== null && typeof body.errors === 'object' && body.errors !== null) {
+        const traceId = body.traceId
+        return new ApiError(
+            'VALIDATION_ERROR',
+            400,
+            'HTTP 400',
+            typeof traceId === 'string' ? traceId : undefined,
+            body.errors,
+        )
+    }
+
     return new ApiError('UNKNOWN_ERROR', response.status, `HTTP ${response.status}`, undefined, body)
 }
 

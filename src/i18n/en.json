@@ -476,5 +476,42 @@
         "confirming": "Unlinking…"
       }
     }
+  },
+  "reports": {
+    "title": "Reports",
+    "description": "Vendor spend from verified invoices, by month and currency. Descriptive only: amounts are never added across currencies.",
+    "filters": {
+      "from": "From month",
+      "to": "To month",
+      "vendor": "Vendor",
+      "allVendors": "All vendors",
+      "clear": "Reset filters"
+    },
+    "range": {
+      "order": "The start month must not be after the end month.",
+      "tooLong": "Choose a range of at most 5 years."
+    },
+    "empty": "No verified invoices in this period.",
+    "currency": {
+      "USD": "US dollars",
+      "LBP": "Lebanese pounds",
+      "Other": "Other currencies"
+    },
+    "card": {
+      "total": "Total for the period",
+      "invoices": "Invoices",
+      "byMonth": "By month",
+      "byVendor": "By vendor"
+    },
+    "table": {
+      "month": "Month",
+      "bar": "Chart",
+      "total": "Total",
+      "invoices": "Invoices",
+      "vendor": "Vendor"
+    },
+    "other": {
+      "note": "These invoices are in currencies other than USD or LBP (for example EUR or GBP). They are counted, but their amounts are never added or compared."
+    }
   }
 }
