@@ -2,7 +2,6 @@
 import { RequireAuth, RequireGuest, RequireRole } from '@/auth/guards'
 import { AppShell } from '@/components/AppShell'
 import { NotFoundPage } from '@/routes/NotFoundPage'
-import { PlaceholderPage } from '@/routes/PlaceholderPage'
 import { SignInPage } from '@/routes/SignInPage'
 import { UploadPage } from '@/routes/UploadPage'
 import { DocumentsPage } from '@/routes/DocumentsPage'
@@ -10,6 +9,7 @@ import { DocumentDetailPage } from '@/routes/DocumentDetailPage'
 import { CasesPage } from '@/routes/CasesPage'
 import { CaseDetailPage } from '@/routes/CaseDetailPage'
 import { ReportsPage } from '@/routes/ReportsPage'
+import { AdminPage } from '@/routes/AdminPage'
 
 export const router = createBrowserRouter([
     { element: <RequireGuest />, children: [{ path: '/sign-in', element: <SignInPage /> }] },
@@ -28,7 +28,7 @@ export const router = createBrowserRouter([
                     { path: 'reports', element: <ReportsPage /> },
                     {
                         element: <RequireRole role="Admin" />,
-                        children: [{ path: 'admin', element: <PlaceholderPage titleKey="nav.admin" /> }],
+                        children: [{ path: 'admin', element: <AdminPage /> }],
                     },
                     { path: '*', element: <NotFoundPage /> },
                 ],

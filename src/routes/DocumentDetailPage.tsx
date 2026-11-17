@@ -10,6 +10,7 @@ import { useDocument } from '@/features/documents/useDocument'
 import { DocumentReview } from '@/features/documents/DocumentReview'
 import { AuditPanel } from '@/features/documents/AuditPanel'
 import { DocumentCaseCard } from '@/features/cases/DocumentCaseCard'
+import { ReopenCard } from '@/features/documents/ReopenCard'
 
 function BackLink() {
     const { t } = useTranslation()
@@ -74,7 +75,10 @@ export function DocumentDetailPage() {
                     <DocumentStatePanel doc={d} />
                     {d.extractionStatus === 'Completed' && <DocumentReview doc={d} />}
                     {(d.status === 'Verified' || d.status === 'Closed') && (
-                        <DocumentCaseCard documentId={d.id} />
+                        <>
+                            <DocumentCaseCard documentId={d.id} />
+                            <ReopenCard doc={d} />
+                        </>
                     )}
                     <AuditPanel doc={d} />
                 </section>

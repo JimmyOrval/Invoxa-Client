@@ -294,6 +294,25 @@
         "openIssues": "Open discrepancies involving this document:",
         "noIssues": "No open discrepancies involve this document.",
         "open": "View case"
+      },
+      "reopen": {
+        "title": "Correct a verified document",
+        "description": "If a verified value is wrong, an administrator can reopen the document, correct it and verify it again.",
+        "adminOnly": "Only an administrator can reopen a verified document.",
+        "closedFinal": "This document is closed and final. It cannot be reopened.",
+        "button": "Reopen…",
+        "shortcut": "Reopen to correct…",
+        "dialog": {
+          "title": "Reopen this document?",
+          "description": "The document goes back to review so a wrong value can be corrected and verified again. The reason is kept with your name.",
+          "consequences": "It leaves its case right away. Open discrepancies about it disappear; decisions already made are kept and come back when it is verified again. Link decisions are kept too.",
+          "chooseLegend": "Which document needs correcting?",
+          "reasonLabel": "Why is it being reopened?",
+          "counter": "{{n}} / 500",
+          "cancel": "Go back",
+          "confirm": "Reopen document",
+          "confirming": "Reopening…"
+        }
       }
     }
   },
@@ -512,6 +531,61 @@
     },
     "other": {
       "note": "These invoices are in currencies other than USD or LBP (for example EUR or GBP). They are counted, but their amounts are never added or compared."
+    }
+  },
+  "admin": {
+    "title": "Administration",
+    "description": "Manage who can use Invoxa.",
+    "users": {
+      "title": "Users",
+      "description": "Deactivating a user cuts their access immediately, even if they are signed in. Nothing is deleted: their past actions stay in the history.",
+      "you": "You",
+      "created": "Added",
+      "active": "Active",
+      "inactive": "Deactivated",
+      "deactivate": "Deactivate…",
+      "activate": "Activate",
+      "activating": "Activating…",
+      "selfHint": "You cannot deactivate your own account.",
+      "deactivateDialog": {
+        "title": "Deactivate this user?",
+        "description": "They lose access right away, even if they are signed in. You can activate them again later.",
+        "cancel": "Go back",
+        "confirm": "Deactivate",
+        "confirming": "Deactivating…"
+      },
+      "create": {
+        "button": "Add user",
+        "title": "Add a user",
+        "description": "Create the person in the Firebase console first (Authentication, Users), then copy their User UID here. Without a Firebase account they cannot sign in.",
+        "nameLabel": "Display name",
+        "uidLabel": "Firebase UID",
+        "uidHint": "Found in the Firebase console under Authentication, Users, column “User UID”.",
+        "roleLabel": "Role",
+        "rolePlaceholder": "Choose a role",
+        "cancel": "Cancel",
+        "submit": "Add user",
+        "submitting": "Adding…",
+        "incomplete": "Fill in all three fields to continue.",
+        "errors": {
+          "exists": "A user with this Firebase UID is probably already registered."
+        }
+      }
+    },
+    "reconciliation": {
+      "title": "Reconciliation",
+      "description": "Matching runs by itself after every verification, reopening and decision. Run it by hand only to recover, for example if a case did not update.",
+      "run": "Run reconciliation now",
+      "running": "Running…",
+      "upToDate": "Everything was already up to date. Nothing changed.",
+      "resultTitle": "The run changed the following:",
+      "counts": {
+        "casesCreated": "Cases created",
+        "casesChanged": "Cases changed",
+        "casesDeleted": "Cases deleted",
+        "discrepanciesRaised": "Discrepancies raised",
+        "documentsClosed": "Documents closed"
+      }
     }
   }
 }

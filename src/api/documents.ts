@@ -185,3 +185,12 @@ export function verifyDocument(id: string): Promise<void> {
 export function rejectDocument(id: string, reason: string): Promise<void> {
     return apiRequest<void>(`/api/documents/${id}/reject`, { method: 'POST', body: { reason } })
 }
+
+
+// ---- R6.3: reopen ----
+
+// POST /api/documents/{id}/reopen body { reason } -> 204.
+// Admin only; a Verified document only (409 BUSINESS_RULE otherwise; Closed is final).
+export function reopenDocument(id: string, reason: string): Promise<void> {
+    return apiRequest<void>(`/api/documents/${id}/reopen`, { method: 'POST', body: { reason } })
+}

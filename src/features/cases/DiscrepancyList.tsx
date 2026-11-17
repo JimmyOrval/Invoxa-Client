@@ -7,6 +7,8 @@ import { ExplanationPanel } from '@/features/cases/ExplanationPanel'
 import { InvolvedValues } from '@/features/cases/InvolvedValues'
 import type { DecisionKind } from '@/features/cases/useDecideDiscrepancy'
 import { formatUploaded } from '@/features/documents/format'
+import { useReadyUser } from '@/auth/auth-context'
+import { ReopenDialog } from '@/features/documents/ReopenDialog'
 
 const statusStyles: Record<DiscrepancyStatus, string> = {
     Open: 'bg-status-pending text-status-pending-foreground',
@@ -25,6 +27,15 @@ function DiscrepancyCard({
 }) {
     const { t } = useTranslation()
     const [dialog, setDialog] = useState<DecisionKind | null>(null)
+
+    const me = useReadyUser()
+    const [reopenOpen, setReopenOpen] = useState(false)
+    // Only Verified documents can be reopened (Closed is final). Several may be involved, so the dialog asks which.
+    const involvedIds = new Set([item.documentId, ...item.relatedDocumentIds])
+    const reopenTargets = detail.documents.filter(
+        (d) => involvedIds.has(d.id) && d.status === 'Verified',
+    )
+    const canReopen = me.role === 'Admin' && item.status === 'Open' && reopenTargets.length > 0
 
     return (
         <li className="bg-card space-y-3 rounded-lg border p-4">
@@ -67,6 +78,11 @@ function DiscrepancyCard({
                     <Button variant="outline" onClick={() => setDialog('dismiss')}>
                         {t('cases.decision.dismiss.button')}
                     </Button>
+                    {canReopen && (
+                        <Button variant="ghost" onClick={() => setReopenOpen(true)}>
+                            {t('documents.detail.reopen.shortcut')}
+                        </Button>
+                    )}
                 </div>
             ) : (
                 <div className="space-y-1 border-t pt-3 text-sm">
@@ -101,6 +117,10 @@ function DiscrepancyCard({
                     onDone={() => setDialog(null)}
                     onNotice={onNotice}
                 />
+            )}
+
+            {reopenOpen && canReopen && (
+                <ReopenDialog targets={reopenTargets} onClose={() => setReopenOpen(false)} />
             )}
         </li>
     )

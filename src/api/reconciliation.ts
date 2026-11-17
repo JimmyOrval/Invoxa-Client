@@ -186,3 +186,20 @@ export function removeLinkExclusion(upstreamDocumentId: string, downstreamDocume
         body: { upstreamDocumentId, downstreamDocumentId },
     })
 }
+
+// run reconciliation
+
+// Mirrors ReconciliationSummary. All zeros = everything was already up to date.
+export interface ReconciliationSummary {
+    casesCreated: number
+    casesChanged: number
+    casesDeleted: number
+    discrepanciesRaised: number
+    documentsClosed: number
+}
+
+// POST /api/reconciliation/run (Admin only) -> 200 summary. Runs inline, so it can take a moment.
+// 409 CONCURRENT_MODIFICATION if it overlapped another run.
+export function runReconciliation() {
+    return apiRequest<ReconciliationSummary>('/api/reconciliation/run', { method: 'POST' })
+}
