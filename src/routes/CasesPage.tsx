@@ -185,7 +185,7 @@ export function CasesPage() {
             {data.totalCount > 0 && (
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <p className="text-muted-foreground text-sm">
-                        {t('cases.total', { total: data.totalCount })}
+                        {t('cases.total', { count: data.totalCount })}
                     </p>
                     <div className="flex items-center gap-2">
                         <Button

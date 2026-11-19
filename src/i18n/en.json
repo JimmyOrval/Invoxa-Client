@@ -22,7 +22,9 @@
     "somethingWrong": "Something went wrong",
     "comingSoon": "This screen is coming soon.",
     "notFound": "Page not found",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "routeErrorBody": "This page could not be shown. Reload the page. If it keeps happening, check your connection.",
+    "reloadPage": "Reload the page"
   },
   "auth": {
     "signOut": "Sign out",
@@ -142,7 +144,8 @@
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {{page}} of {{pages}}",
-    "total": "{{total}} documents",
+    "total_one": "{{count}} document",
+    "total_other": "{{count}} documents",
     "detail": {
       "back": "Back to documents",
       "notFound": "This document was not found.",
@@ -322,7 +325,8 @@
     "refresh": "Refresh",
     "refreshing": "Refreshing…",
     "noVendor": "Vendor not recorded",
-    "total": "{{total}} cases",
+    "total_one": "{{count}} case",
+    "total_other": "{{count}} cases",
     "filters": {
       "status": "Status",
       "allStatuses": "All statuses",
@@ -482,8 +486,10 @@
         "differentAmount": "Different amount",
         "amountNotCompared": "Amount not compared",
         "sameDay": "Dated the same day as the earlier document",
-        "after": "Dated {{n}} day(s) after the earlier document",
-        "before": "Dated {{n}} day(s) before the earlier document",
+        "after_one": "Dated {{count}} day after the earlier document",
+        "after_other": "Dated {{count}} days after the earlier document",
+        "before_one": "Dated {{count}} day before the earlier document",
+        "before_other": "Dated {{count}} days before the earlier document",
         "linkedElsewhere": "Linking will take it from its current partner"
       },
       "unlinkDialog": {

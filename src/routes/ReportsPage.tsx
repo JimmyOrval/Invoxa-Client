@@ -32,7 +32,7 @@ export function ReportsPage() {
                     type="month"
                     value={filters.from}
                     onChange={(e) => filters.setFrom(e.target.value)}
-                    className="num bg-background block h-9 rounded-md border px-3 text-sm"
+                    className="num bg-background flex h-9 appearance-none items-center rounded-md border px-3 text-sm [&::-webkit-date-and-time-value]:text-start"
                 />
             </div>
             <div className="space-y-1">
@@ -44,7 +44,7 @@ export function ReportsPage() {
                     type="month"
                     value={filters.to}
                     onChange={(e) => filters.setTo(e.target.value)}
-                    className="num bg-background block h-9 rounded-md border px-3 text-sm"
+                    className="num bg-background flex h-9 appearance-none items-center rounded-md border px-3 text-sm [&::-webkit-date-and-time-value]:text-start"
                 />
             </div>
             <div className="space-y-1">

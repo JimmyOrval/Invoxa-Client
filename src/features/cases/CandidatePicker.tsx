@@ -85,8 +85,8 @@ function CandidateRow({
                     {gap === 0
                         ? t('cases.linkActions.flags.sameDay')
                         : gap > 0
-                            ? t('cases.linkActions.flags.after', { n: gap })
-                            : t('cases.linkActions.flags.before', { n: Math.abs(gap) })}
+                            ? t('cases.linkActions.flags.after', { count: gap })
+                            : t('cases.linkActions.flags.before', { count: Math.abs(gap) })}
                 </Chip>
                 {c.linkedElsewhere && <Chip>{t('cases.linkActions.flags.linkedElsewhere')}</Chip>}
             </ul>

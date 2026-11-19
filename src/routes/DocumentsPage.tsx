@@ -195,7 +195,7 @@ export function DocumentsPage() {
                 {/* Pager */}
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                     <p className="text-muted-foreground text-sm">
-                        {t('documents.total', { total: data.totalCount })}
+                        {t('documents.total', { count: data.totalCount })}
                         {' · '}
                         {t('documents.pageOf', { page: data.page, pages })}
                     </p>
