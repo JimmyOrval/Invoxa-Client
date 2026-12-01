@@ -1,8 +1,9 @@
-﻿import { useState, type FormEvent } from 'react'
+﻿import { useEffect, useState, type FormEvent } from 'react'
 import { FirebaseError } from 'firebase/app'
 import { signInWithEmailAndPassword } from 'firebase/auth'
 import { useTranslation } from 'react-i18next'
 import { auth } from '@/auth/firebase'
+import { clearIdleSignOutNotice, hasIdleSignOutNotice } from '@/auth/idle'
 import { LanguageSwitch } from '@/components/LanguageSwitch'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -37,6 +38,12 @@ export function SignInPage() {
     const [pending, setPending] = useState(false)
     const [errorKey, setErrorKey] = useState<string | null>(null)
 
+    // Read without side effects (StrictMode runs initializers twice), cleared in an effect.
+    const [idleNotice] = useState(hasIdleSignOutNotice)
+    useEffect(() => {
+        clearIdleSignOutNotice()
+    }, [])
+
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
         setPending(true)
@@ -65,6 +72,11 @@ export function SignInPage() {
                     <CardDescription>{t('app.tagline')}</CardDescription>
                 </CardHeader>
                 <CardContent>
+                    {idleNotice && (
+                        <p role="status" className="mb-4 rounded-md border bg-muted px-3 py-2 text-sm">
+                            {t('auth.idle.signedOutNotice')}
+                        </p>
+                    )}
                     <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4" noValidate>
                         <div className="space-y-2">
                             <Label htmlFor="email">{t('auth.signIn.email')}</Label>

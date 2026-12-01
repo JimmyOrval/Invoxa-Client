@@ -8,7 +8,7 @@ const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 // 60 months inclusive is the longest span that always fits the server's "to <= from + 5 years"
 // (the server measures from the first day of the start month).
 const MAX_MONTHS = 60
-const DEFAULT_MONTHS = 12
+const DEFAULT_MONTHS = 1
 
 function toIndex(month: string): number {
     const [year, mo] = month.split('-').map(Number)

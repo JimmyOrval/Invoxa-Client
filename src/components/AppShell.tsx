@@ -13,6 +13,7 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
+import { IdleSignOut } from '@/auth/IdleSignOut'
 
 const navItems = [
     { to: '/documents', labelKey: 'nav.documents', adminOnly: false },
@@ -90,6 +91,11 @@ export function AppShell() {
             <main className="mx-auto max-w-6xl p-4 md:p-6">
                 <Outlet />
             </main>
+            <main className="mx-auto max-w-6xl p-4 md:p-6">
+                <Outlet />
+            </main>
+
+            <IdleSignOut />
         </div>
     )
 }
