@@ -545,6 +545,10 @@
     },
     "other": {
       "note": "These invoices are in currencies other than USD or LBP (for example EUR or GBP). They are counted, but their amounts are never added or compared."
+    },
+    "export": {
+      "button": "Export CSV",
+      "currency": "Currency"
     }
   },
   "admin": {

@@ -7,12 +7,36 @@ import { useVendorSpend } from '@/features/reports/useVendorSpend'
 import { CurrencySpendCard } from '@/features/reports/CurrencySpendCard'
 import { OtherSpendCard } from '@/features/reports/OtherSpendCard'
 import { buildSpendModel } from '@/features/reports/spendModel'
+import { downloadCsv } from '@/features/reports/downloadCsv'
+import { buildSpendCsv, spendCsvFilename, spendRowsInRange } from '@/features/reports/spendCsv'
 
 export function ReportsPage() {
     const { t } = useTranslation()
     const filters = useReportFilters()
     const vendors = useVendors()
     const spend = useVendorSpend(filters.query)
+    // Export is offered only for a settled result that is on screen: a valid range, not the dimmed
+    // previous result of a filter that is still loading, and at least one row.
+    const canExport =
+        !filters.rangeError &&
+        spend.data !== undefined &&
+        !spend.isPlaceholderData &&
+        spendRowsInRange(spend.data, filters.from, filters.to).length > 0
+
+    function handleExport() {
+        if (!canExport || spend.data === undefined) return
+        const csv = buildSpendCsv(spend.data, filters.from, filters.to, {
+            month: t('reports.table.month'),
+            vendor: t('reports.table.vendor'),
+            currency: t('reports.export.currency'),
+            total: t('reports.table.total'),
+            invoices: t('reports.table.invoices'),
+        })
+        const vendorName = filters.vendorId
+            ? (vendors.data?.find((v) => v.id === filters.vendorId)?.name ?? 'vendor')
+            : null
+        downloadCsv(spendCsvFilename(filters.from, filters.to, vendorName), csv)
+    }
 
     const header = (
         <div className="space-y-1">
@@ -74,6 +98,9 @@ export function ReportsPage() {
                     {t('reports.filters.clear')}
                 </Button>
             )}
+            <Button variant="outline" className="ms-auto" disabled={!canExport} onClick={handleExport}>
+                {t('reports.export.button')}
+            </Button>
         </div>
     )
 
