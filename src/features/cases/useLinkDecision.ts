@@ -15,7 +15,7 @@ export function useLinkDecision(kind: LinkDecisionKind) {
             kind === 'confirm'
                 ? confirmLink(upstreamId, downstreamId)
                 : forbidLink(upstreamId, downstreamId),
-        // Reconciliation is a background job: refresh now and again shortly after (R4.4).
+        // Reconciliation is a background job: refresh now and again shortly after.
         onSuccess: () => refreshReconciliationViews(queryClient),
         onError: (error) => {
             // A refused decision usually means the screen is stale (a document was closed or the case changed).

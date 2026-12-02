@@ -18,7 +18,7 @@ export function useVerifyDocument(documentId: string) {
     const queryClient = useQueryClient()
     const refreshOnStale = useRefreshOnStale()
     return useMutation({
-        mutationFn: () => verifyDocument(documentId),
+        mutationFn: (expectedVersion: number) => verifyDocument(documentId, expectedVersion),
         // Verify enqueues reconciliation in the background, so the document's case appears a few seconds
         // later. This refreshes 'documents' and 'cases' now and again shortly after; the returned promise
         // keeps the mutation pending until the new status is on screen.

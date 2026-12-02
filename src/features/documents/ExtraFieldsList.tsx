@@ -1,7 +1,7 @@
 ﻿import { useTranslation } from 'react-i18next'
 import type { DocumentDetail } from '@/api/documents'
 
-// extraFields is display-only (§5): never read by matching, never correctable. Keys and
+// extraFields is display-only: never read by matching, never correctable. Keys and
 // values are text from the document itself (any language), so they are data, not UI text.
 export function ExtraFieldsList({ doc }: { doc: DocumentDetail }) {
     const { t } = useTranslation()

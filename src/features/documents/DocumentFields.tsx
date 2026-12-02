@@ -31,10 +31,12 @@ interface Editing {
     field: CorrectableField
     draft: string
     problem: FieldProblem | null
+    version: number // the document version the reviewer saw when this row was opened
 }
 interface Confirming {
     field: CorrectableField
     value: string
+    version: number
 }
 
 // One stored or typed value, shown the same way everywhere (row, "AI read", dialog).
@@ -261,7 +263,7 @@ export function DocumentFields({
 
     function startEdit(field: CorrectableField) {
         save.reset()
-        setEditing({ field, draft: currentRaw(doc, field), problem: null })
+        setEditing({ field, draft: currentRaw(doc, field), problem: null, version: doc.version })
     }
 
     function cancelEdit() {
@@ -269,9 +271,14 @@ export function DocumentFields({
         setEditing(null)
     }
 
-    function send(field: CorrectableField, value: string, confirmLargeChange: boolean) {
+    function send(
+        field: CorrectableField,
+        value: string,
+        confirmLargeChange: boolean,
+        version: number,
+    ) {
         save.mutate(
-            { field, value, confirmLargeChange },
+            { field, value, confirmLargeChange, expectedVersion: version },
             {
                 onSuccess: () => {
                     setEditing(null)
@@ -279,7 +286,7 @@ export function DocumentFields({
                 },
                 onError: (error) => {
                     if (error instanceof ApiError && error.code === 'CONFIRMATION_REQUIRED') {
-                        setConfirming({ field, value })
+                        setConfirming({ field, value, version })
                     } else if (
                         error instanceof ApiError &&
                         error.code === 'CONCURRENT_MODIFICATION'
@@ -304,7 +311,7 @@ export function DocumentFields({
             cancelEdit() // nothing changed: no request, no audit row
             return
         }
-        send(editing.field, parsed.value, false)
+        send(editing.field, parsed.value, false, editing.version)
     }
 
     function cancelConfirm() {
@@ -336,9 +343,9 @@ export function DocumentFields({
                             saving={save.isPending}
                             error={isEditing && confirming === null ? failure : null}
                             onEdit={() => startEdit(field)}
-                            onChange={(draft) =>
-                                setEditing({ field, draft, problem: null })
-                            }
+                            onChange={(draft) => {
+                                if (editing) setEditing({ ...editing, draft, problem: null })
+                            }}
                             onSubmit={submit}
                             onCancel={cancelEdit}
                         />
@@ -399,7 +406,9 @@ export function DocumentFields({
                                 </Button>
                                 <Button
                                     disabled={save.isPending}
-                                    onClick={() => send(confirming.field, confirming.value, true)}
+                                    onClick={() =>
+                                        send(confirming.field, confirming.value, true, confirming.version)
+                                    }
                                 >
                                     {save.isPending
                                         ? t('documents.detail.fields.saving')

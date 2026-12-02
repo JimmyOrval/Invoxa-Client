@@ -1,6 +1,6 @@
 ﻿import { apiRequest } from './client'
 
-// Mirrors AuditAction (§4). The server can add values without a client release,
+// Mirrors AuditAction. The server can add values without a client release,
 // so the UI falls back to the raw name for an action it has no text for.
 export type AuditAction =
     | 'FieldCorrected'

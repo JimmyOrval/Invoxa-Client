@@ -2,7 +2,7 @@
 
 export type FieldKind = 'text' | 'date' | 'amount' | 'currency'
 
-// Limits mirror CorrectedValueParser (§8): vendor name 200, other text 100.
+// Limits mirror CorrectedValueParser: vendor name 200, other text 100.
 const specs: Record<CorrectableField, { kind: FieldKind; maxLength: number }> = {
     Vendor: { kind: 'text', maxLength: 200 },
     VendorTaxId: { kind: 'text', maxLength: 100 },
@@ -34,7 +34,7 @@ export function fieldsFor(type: DocumentType): CorrectableField[] {
     return fields
 }
 
-// The upstream reference means a different thing per type (§7), so its label does too.
+// The upstream reference means a different thing per type, so its label does too.
 export function labelKey(type: DocumentType, field: CorrectableField): string {
     return field === 'UpstreamReferenceNumber'
         ? `documents.detail.fields.upstream.${type}`

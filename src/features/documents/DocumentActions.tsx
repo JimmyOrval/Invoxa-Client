@@ -64,7 +64,7 @@ export function DocumentActions({ doc, blockedByEdit, locked, onConflict }: Prop
         setVerifyOpen(false)
     }
     function confirmVerify() {
-        verify.mutate(undefined, {
+        verify.mutate(doc.version, {
             onSuccess: () => setVerifyOpen(false),
             onError: (error) => {
                 if (isConflict(error)) {
@@ -123,7 +123,7 @@ export function DocumentActions({ doc, blockedByEdit, locked, onConflict }: Prop
                 </p>
             )}
 
-            {/* Verify: repeats what will be confirmed, in large type (§8: rubber-stamping). */}
+            {/* Verify: repeats what will be confirmed, in large type (rubber-stamping). */}
             <Dialog
                 open={verifyOpen}
                 onOpenChange={(open) => {

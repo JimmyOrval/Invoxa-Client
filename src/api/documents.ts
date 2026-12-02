@@ -14,7 +14,7 @@ export const documentTypes: DocumentType[] = [
     'BankStatement',
 ]
 
-// Mirrors DocumentListItemDto (§6). Dates are yyyy-MM-dd, createdAt is ISO UTC.
+// Mirrors DocumentListItemDto. Dates are yyyy-MM-dd, createdAt is ISO UTC.
 export interface DocumentListItem {
     id: string
     type: DocumentType
@@ -34,7 +34,7 @@ export interface UploadResponse {
 }
 
 // POST /api/documents (multipart: file, type) -> 202 { documentId }.
-// Field names `file` and `type` follow §6; the controller was not re-read for this.
+// Field names `file` and `type` follow "the controller was not re-read for this".
 export function uploadDocument(file: File, type: DocumentType): Promise<UploadResponse> {
     const formData = new FormData()
     formData.append('file', file)
@@ -63,11 +63,11 @@ export function listDocuments(query: DocumentListQuery): Promise<PagedResult<Doc
     })
 }
 
-// ---- R3: document detail (mirrors DocumentDetailDto, §6) ----
+// document detail (mirrors DocumentDetailDto)
 
 export type FieldSource = 'Printed' | 'Handwritten' | 'NotPresent'
 
-// Mirrors ReviewFlagCode. Every code needs en and ar text (added in R3.4).
+// Mirrors ReviewFlagCode. Every code needs en and ar text.
 export type ReviewFlagCode =
     | 'RequiredFieldMissing'
     | 'ImplausibleDate'
@@ -129,6 +129,7 @@ export interface DocumentDetail {
     lineItems: LineItem[]
     fieldReviews: FieldReview[]
     flags: ReviewFlag[]
+    version: number // opaque: sent back with a correction or a Verify so the server can refuse a stale screen
 }
 
 // GET /api/documents/{id}
@@ -146,9 +147,9 @@ export function retryExtraction(id: string): Promise<void> {
     return apiRequest<void>(`/api/documents/${id}/retry-extraction`, { method: 'POST' })
 }
 
-// ---- R3.3: corrections ----
+// corrections:
 
-// Mirrors the CorrectableField enum (§4); the name goes into the URL.
+// Mirrors the CorrectableField enum; the name goes into the URL.
 export type CorrectableField =
     | 'Vendor'
     | 'VendorTaxId'
@@ -167,18 +168,22 @@ export function correctField(
     field: CorrectableField,
     value: string,
     confirmLargeChange: boolean,
+    expectedVersion: number,
 ): Promise<void> {
     return apiRequest<void>(`/api/documents/${id}/fields/${field}`, {
         method: 'PUT',
-        body: { value, confirmLargeChange },
+        body: { value, confirmLargeChange, expectedVersion },
     })
 }
 
-// ---- R3.4: decisions ----
+// decisions:
 
 // POST /api/documents/{id}/verify -> 204 (409 BUSINESS_RULE if a required field is missing).
-export function verifyDocument(id: string): Promise<void> {
-    return apiRequest<void>(`/api/documents/${id}/verify`, { method: 'POST' })
+export function verifyDocument(id: string, expectedVersion: number): Promise<void> {
+    return apiRequest<void>(`/api/documents/${id}/verify`, {
+        method: 'POST',
+        body: { expectedVersion },
+    })
 }
 
 // POST /api/documents/{id}/reject body { reason } -> 204 (reason required, at most 500).
@@ -187,7 +192,7 @@ export function rejectDocument(id: string, reason: string): Promise<void> {
 }
 
 
-// ---- R6.3: reopen ----
+// reopen:
 
 // POST /api/documents/{id}/reopen body { reason } -> 204.
 // Admin only; a Verified document only (409 BUSINESS_RULE otherwise; Closed is final).

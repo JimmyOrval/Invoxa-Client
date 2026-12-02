@@ -5,11 +5,12 @@ import { ApiError } from '@/api/errors'
 export function useCorrectField(documentId: string) {
     const queryClient = useQueryClient()
     return useMutation({
-        mutationFn: (v: {
-            field: CorrectableField
-            value: string
-            confirmLargeChange: boolean
-        }) => correctField(documentId, v.field, v.value, v.confirmLargeChange),
+            mutationFn: (v: {
+                field: CorrectableField
+                value: string
+                confirmLargeChange: boolean
+                expectedVersion: number
+            }) => correctField(documentId, v.field, v.value, v.confirmLargeChange, v.expectedVersion),
         // Returning the promise keeps the mutation pending until the detail is refetched,
         // so the row closes only once the new value is on screen. 'documents' also
         // reaches the list.
